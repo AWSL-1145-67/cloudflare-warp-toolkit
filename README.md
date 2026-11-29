@@ -128,6 +128,22 @@ Clash Verge 的 GUI，而是每日节点维护体系所用的 7890 mihomo 内核
   `vpn/backup-warp-integration-20261121-205140/config.yaml`。
   详见 `vpn/代理拓扑与故障手册.md` 末尾「三次变更」章节。
 
+### 3.5.1 2026-11-29 最新状态（本机已升级，供参考）
+
+本机后续又做了两次升级，以下变化不影响上面"从头复现"的步骤：
+
+- **隧道进程换成 Usque App（GUI）**：命令行 `usque-windows-amd64.exe` 已切换到
+  [usque-app](https://github.com/GeorgeXie2333/usque-app) v0.3.5（Flutter GUI + Rust/quiche 引擎），
+  只替换隧道进程；10808/10809 端口、7897 桥、mihomo、qoder 直连均原样保留。
+  关键设置：`transport=http3`（默认 auto 会回退 H2，此环境只有 160-230KB/s）、
+  `data_plane=connect_ip`、`congestion_control=bbr`(BBRv2)、`mtu=1420`。
+- **看门狗升级**：从 10 分钟巡检改为 **2 分钟**，新增隧道健康检查
+  （实测 google/generate_204），连续失败会同时重启两个后端（10808/10809），自愈已实测生效。
+  实测 bbr3(BBRv3) 无收益已回退；L4 数据面实测慢 5-8 倍已回退；DNS 污染只能在隧道内绕过（本机无解）。
+- 当前出口：Cloudflare `104.28.213.171 colo=LAX`，双后端 204 正常。
+
+完整的迁移/排障过程见 `docs/代理拓扑与故障手册.md` 末尾数章。
+
 **给别的机器复现时不需要这一步** —— 本节的集成是这台机器特有的维护体系对接。
 ## 4. 为什么是 QUIC，不是 HTTP/2（本方案最重要的技术点）
 
