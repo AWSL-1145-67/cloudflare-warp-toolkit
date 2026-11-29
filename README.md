@@ -199,8 +199,71 @@ WARP 客户端连 Cloudflare 有两条路，**在大陆只有一条通**：
 
 ---
 
-## 9. 出处与许可
+## 9. 图形化对比：四种免费路线 & 三种客户端
 
-- 客户端 **usque**（MIT）：<https://github.com/Diniboy1123/usque> —— 开源 MASQUE 协议重实现。
-- 上游 **Cloudflare WARP** 免费服务：<https://1.1.1.1>
-- 本 README、脚本、打包由 AI 于 2026-11 实测整理；文件完整性见 `SHA256SUMS.txt`。
+### 9.1 四条免费路线（实测裁决，2026-11）
+
+| 路线 | 零账号 | 需信用卡 | 大陆可用性 | 结论 |
+|---|:---:|:---:|:---:|---|
+| **Cloudflare WARP (QUIC)** | ✅ | ❌ | ✅ 通 | 🏆 **本方案采用** |
+| Oracle Cloud ARM 免费层 | ❌ | ✅ | ✅ | 2026 缩水为 2核12G、抢机难，放弃 |
+| Cloudflare Workers 反代 | ✅ | ❌ | ⚠️ | 违反 ToS，2024-12 起封禁代理 |
+| Fly / Railway 免费层 | ❌ | ✅ | ❌ | 免费层已废止 |
+
+### 9.2 三种客户端横评（本机实测）
+
+| 客户端 | 界面 | 拥塞控制 | 自动重连/自愈 | 实测带宽 |
+|---|:---:|:---:|:---:|:---:|
+| **usque CLI**（本包 `bin/`） | 命令行 | reno（quic-go） | 靠外部看门狗 | ~3.0 MB/s |
+| **Usque App** | Flutter GUI | **BBRv2 / BBRv3** | 内置断线重连+通知 | ~0.9 MB/s（强制 H3） |
+| Lumina 面板 | Web | 依赖后端 | 多节点统一管理 | 需 Docker/Linux |
+
+### 9.3 带宽实测条形图（本机，越大越快）
+
+```
+命令行 usque (quic-go, 隧道)   ████████████████████  ~3.00 MB/s
+Usque App  (H3 + BBR)          ██████                ~0.92 MB/s
+Usque App  (auto→H2 回退)      ██                    ~0.20 MB/s
+某免费 SS 节点                 ▌                     ~0.08 MB/s
+                               0        1        2        3 MB/s
+```
+
+> 解读：默认 `auto` 传输会回退到 HTTP/2，此路径在本环境严重劣化；
+> 强制 `http3` 后提速约 4 倍。代价是 GUI 版用 quiche 引擎，峰值仍低于命令行 quic-go。
+
+---
+
+## 10. 致谢与资源（原链接 + @）
+
+本方案站在以下开源项目与文档的肩膀上，特此致谢：
+
+- **[@Diniboy1123](https://github.com/Diniboy1123)** — [usque](https://github.com/Diniboy1123/usque)（MIT），
+  本包内置的 MASQUE/WARP 核心客户端；[Releases](https://github.com/Diniboy1123/usque/releases) /
+  [官方文档](https://github.com/Diniboy1123/usque#readme)是本项目最重要的技术依据。
+- **[@GeorgeXie2333](https://github.com/GeorgeXie2333)** — [usque-app](https://github.com/GeorgeXie2333/usque-app)（MIT），
+  Flutter GUI 客户端，第 9 节图形化对比中的 BBRv2/BBRv3、内置自愈即来自它；
+  [Releases](https://github.com/GeorgeXie2333/usque-app/releases) /
+  [拥塞控制说明](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.5/docs/congestion-control.md)。
+- **[@CrisRain](https://github.com/CrisRain)** — [Lumina](https://github.com/CrisRain/Lumina)（MIT），
+  usque/official 双后端 Web 管理面板，启发了多节点统一管理的设计。
+- **[Cloudflare](https://www.cloudflare.com/)** — [WARP / 1.1.1.1](https://1.1.1.1) 免费服务与
+  [WARP Client 文档](https://developers.cloudflare.com/warp-client/get-started/)；本方案仅用开源客户端连接其公开免费服务。
+- **[Hiddify](https://github.com/hiddify)** — [WARP MASQUE 文档](https://hiddify.com)，关于端口与端点的实用参考。
+- **[quic-go](https://github.com/quic-go/quic-go)** — QUIC 协议栈，其拥塞控制实现与
+  [BBR issue #4565](https://github.com/quic-go/quic-go/issues/4565) 解释了"初始速度慢"的根因。
+- **[Cloudflare 社区](https://community.cloudflare.com/)** —
+  [WARP 周期断连讨论](https://community.cloudflare.com/t/cloudflare-warp-recurring-tunnel-disconnects-every-40-45-seconds/927741)，
+  帮助定位隧道假死（H3_NO_ERROR）问题。
+- **[DeepWiki](https://deepwiki.com/)** — [usque HTTP Proxy Mode](https://deepwiki.com/Diniboy1123/usque)，
+  关于 HTTP 后端的排障线索。
+
+本 README、脚本与打包由 AI 于 2026-11 实测整理；文件完整性见 `SHA256SUMS.txt`。
+
+---
+
+## ⭐ 如果这个项目帮到了你
+
+如果这套工具包帮你省下了折腾的时间，麻烦在右上角点一个 **⭐ Star** ——
+这是对我（和上面所有开源作者）最大的鼓励，也能让更多人看到这个零成本方案。
+
+**你的一个 ⭐，就是我继续维护和更新的动力。谢谢！** 🙏

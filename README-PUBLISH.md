@@ -39,6 +39,15 @@
 - `docs/代理拓扑与故障手册.md` — 11 天实战的完整排障与变更记录
 - `docs/项目总结报告.md` — 全项目总结
 
+## 图形化对比 & 致谢 & ⭐
+
+完整对比表、带宽实测条形图，以及所有开源项目/文章的**原链接与 @致谢**，见 [README.md](README.md) 第 9、10 节。
+核心依赖：[@Diniboy1123/usque](https://github.com/Diniboy1123/usque)、
+[@GeorgeXie2333/usque-app](https://github.com/GeorgeXie2333/usque-app)、
+[@CrisRain/Lumina](https://github.com/CrisRain/Lumina)、[Cloudflare WARP](https://1.1.1.1)。
+
+**如果这个项目帮到了你，请在右上角点一个 ⭐ Star —— 这是我继续维护的最大动力。🙏**
+
 ## 许可与出处
 
 - 客户端 [usque](https://github.com/Diniboy1123/usque)（MIT）
