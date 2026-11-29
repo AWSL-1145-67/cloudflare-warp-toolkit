@@ -1,0 +1,17 @@
+# WARP package integrity - verify with:  certutil -hashfile <file> SHA256   (Windows)  /  shasum -a 256 -c SHA256SUMS.txt
+# NOTE: warp.json is intentionally NOT listed. It is generated on first run per machine.
+#       Delete warp.json (and warp.log) before sharing this folder.
+c9ec32679147d3a0fba50235fa07c8c51120fddc3b9efda20007de0cfab98769  AGENT.md
+d76623b811342ed26f0e3ab918fbb1c975ad5d728b0d646074794aa563300aff  bin/usque-darwin_amd64
+4ed783d8e3a404a35503a20e9d9281750ef25d4cac0e58270afe882c5b071e78  bin/usque-darwin_arm64
+a3ad4dce52cc33825fd8bfab520bb2a03f80891b69920819aa391d6a42c6bf10  bin/usque-linux_amd64
+8e8b0e141b59088eb1331876ad67a24e7ed4eb23ea6174bf63452d7545e2d002  bin/usque-linux_arm64
+122f2e40208e81bb814fcb4be4fbbbdc9246860f1f3784f72ae4512b97667e91  bin/usque-windows-amd64.exe
+52c1af93e698b9156aeb064c8a654042597608c5f43e9131a35c0757c57ade3c  config/clash-chain.yaml
+2409d83d7c15fef5708837d28013cee9467e5b42d144fd951e50942450a067f0  README.md
+7f36e09e37ee679e01ed38524223699f6fe457948928461678714ec267331136  register.bat
+8d6aac72c2e86ba46865b46d0e923e3b8881442783866748b244422d10d414f8  start-warp.bat
+15a7d7a78b66e402edfdabc4d3327562d8abe46eaa45d8ac8aa3679914a14de1  start-warp.sh
+6f63a3504aea1497f2ececcdf91f629f01442648c284f9ec42bf1746152a6941  stop-warp.bat
+3e11d1798b704a8ecabb78dfa1a5a95f216fc17c7396de2fdc350458f69dc8c1  stop-warp.sh
+3e6f2c62130e1b05c1c102d3de35a2c9ca607b891c12e6eca5a63df3b0812b1b  verify.bat
